@@ -19,6 +19,16 @@ test('same key edits, new key adds, duplicate name refused', () => {
   assert.match(post(g, bet({ editKey: 'b'.repeat(32), name: ' ann ' })).error, /already bet/);
   assert.equal(post(g, bet({ editKey: 'b'.repeat(32), name: 'Bo' })).guesses.length, 2);
 });
+test('other bets stay hidden until you have bet or betting closes', () => {
+  const g = fake();
+  post(g, bet());
+  const stranger = JSON.parse(g.get());
+  assert.equal(stranger.guessesHidden, true); assert.equal(stranger.guesses.length, 0); assert.equal(stranger.count, 1);
+  assert.equal(JSON.parse(g.get('zzz,' + 'a'.repeat(32))).guesses.length, 1);
+  assert.equal(post(g, bet({ editKey: 'b'.repeat(32), name: 'Bo' })).guesses.length, 2);
+  g.set('Results', 'Date', '3/14/2027');
+  assert.equal(JSON.parse(g.get()).guesses.length, 2);
+});
 test('formula-like text is stored as text', () => {
   const r = post(fake(), bet({ name: '=IMPORTXML("x")', message: '+1' }));
   assert.equal(r.guesses[0].name, '=IMPORTXML("x")');

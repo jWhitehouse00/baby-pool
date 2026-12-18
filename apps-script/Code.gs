@@ -20,7 +20,7 @@ var ANSWERS = [
 ];
 var GUESS_COLUMNS = [{ key: 'submitted', header: 'Submitted' }, { key: 'name', header: 'Name' }]
   .concat(ANSWERS)
-  .concat([{ key: 'message', header: 'Message' }, { key: 'id', header: 'ID' }, { key: 'editKey', header: 'Edit key (private)' }]);
+  .concat([{ key: 'message', header: 'Name suggestions' }, { key: 'id', header: 'ID' }, { key: 'editKey', header: 'Edit key (private)' }]);
 
 var SETTINGS = [
   ['Baby nickname', 'Baby', 'Shown in the headline'],
@@ -53,8 +53,10 @@ function makeSheet_(ss, name, rows) {
   sheet.setFrozenRows(1);
 }
 
-function doGet() {
-  return respond_(function () { return publicState_(); });
+/** ?keys=a,b lets someone who has already bet see everyone else's bets. */
+function doGet(e) {
+  var keys = String((e && e.parameter && e.parameter.keys) || '').split(',').slice(0, 20);
+  return respond_(function () { return publicState_(keys); });
 }
 
 function doPost(e) {
@@ -66,7 +68,7 @@ function doPost(e) {
     try {
       var id = saveGuess_(body || {});
       SpreadsheetApp.flush();
-      var state = publicState_();
+      var state = publicState_([String(body.editKey)]);
       state.savedId = id;
       return state;
     } finally {
@@ -140,14 +142,21 @@ function isOpen_(settings, results) {
   return !settings.closeDate || Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd') <= settings.closeDate;
 }
 
-function publicState_() {
+/** Bets stay secret until you've placed one yourself, or betting has closed. */
+function publicState_(viewerKeys) {
   var settings = readSettings_();
   var results = readResults_();
+  var open = isOpen_(settings, results);
+  var all = readGuesses_().filter(function (g) { return g.name && g.id; });
+  var hasBet = all.some(function (g) { return g.editKey && (viewerKeys || []).indexOf(g.editKey) >= 0; });
+  var reveal = !open || hasBet;
   return {
     settings: settings,
     results: results,
-    open: isOpen_(settings, results),
-    guesses: readGuesses_().filter(function (g) { return g.name && g.id; }).map(function (g) {
+    open: open,
+    count: all.length,
+    guessesHidden: !reveal,
+    guesses: !reveal ? [] : all.map(function (g) {
       var pub = { id: g.id, name: g.name, message: g.message };
       ANSWERS.forEach(function (a) { pub[a.key] = g[a.key]; });
       return pub; // the edit key is deliberately left out

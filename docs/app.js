@@ -51,7 +51,10 @@
   // ---------- network ----------
   async function call(body) {
     // A plain string body keeps this a "simple" request, which Apps Script requires.
-    const res = await fetch(API, body ? { method: 'POST', body: JSON.stringify(body) } : { cache: 'no-store' });
+    // Sending this device's keys lets the script show everyone's bets once you've placed one.
+    const keys = Object.values(mine).slice(0, 20).join(',');
+    const url = body || !keys ? API : API + (API.includes('?') ? '&' : '?') + 'keys=' + encodeURIComponent(keys);
+    const res = await fetch(url, body ? { method: 'POST', body: JSON.stringify(body) } : { cache: 'no-store' });
     const data = await res.json();
     if (!data.ok) { const e = new Error(data.error); e.friendly = true; throw e; }
     return data;
@@ -181,7 +184,7 @@
     const n = el(tag, 'slip',
       el('div', 'slip-top', el('span', 'slip-name', g.name), el('span', 'slip-date', shortDate(g.date))),
       el('p', 'slip-facts', describe(g)),
-      g.message && el('p', 'slip-note', `“${g.message}”`));
+      g.message && el('p', 'slip-note', `Name ideas: ${g.message}`));
     if (editable) {
       const b = el('button', 'plain', 'Change this bet');
       b.type = 'button';
@@ -272,10 +275,17 @@
 
     renderChart(guesses);
     $('all').hidden = false;
-    $('allTitle').textContent = guesses.length ? `All ${guesses.length} bet${guesses.length === 1 ? '' : 's'}` : 'No bets yet';
-    renderSummary(guesses);
+    const count = state.count ?? guesses.length;
+    const plural = `${count} bet${count === 1 ? '' : 's'}`;
     $('slips').replaceChildren(...guesses.map(g => slip(g, 'li')));
-    if (!guesses.length && open) $('summary').textContent = 'Yours will be the first.';
+    if (state.guessesHidden) {
+      $('allTitle').textContent = count ? `${plural} placed so far` : 'No bets yet';
+      $('summary').textContent = count ? 'Place yours to see everyone else’s.' : 'Yours will be the first.';
+    } else {
+      $('allTitle').textContent = count ? `All ${plural}` : 'No bets yet';
+      renderSummary(guesses);
+      if (!count && open) $('summary').textContent = 'Yours will be the first.';
+    }
 
     $('rules').hidden = false;
     $('ruleRows').replaceChildren(...BabyScoring.activeRules(settings.hidden).map(r =>

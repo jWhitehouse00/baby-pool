@@ -46,7 +46,7 @@ module.exports = function fakeGoogle() {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../apps-script/Code.gs'), 'utf8'), ctx);
   ctx.setup();
   return {
-    get: () => ctx.doGet(),
+    get: keys => ctx.doGet({ parameter: keys ? { keys } : {} }),
     post: text => ctx.doPost({ postData: { contents: text } }),
     set: (sheet, label, value) => { sheets[sheet].d.find(r => r[0] === label)[1] = value; },
     sheets,

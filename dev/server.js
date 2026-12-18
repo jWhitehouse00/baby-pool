@@ -8,10 +8,10 @@ const iso = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 g.set('Settings', 'Baby nickname', 'Baby Bean');
 g.set('Settings', 'Due date', iso(60));
 g.set('Settings', 'Stakes', 'Winner gets a home-cooked dinner.');
-[['Grandma Sue', 58, '06:15', 7, 10, 20, 'Girl', 'Full head', 'Brown', 'Brown', 'Cannot wait to meet you!'],
+[['Grandma Sue', 58, '06:15', 7, 10, 20, 'Girl', 'Full head', 'Brown', 'Brown', 'Rose, Juniper'],
  ['Uncle Mike', 64, '23:40', 8, 14, 21.5, 'Boy', 'Bald', '', 'Blue', ''],
  ['Priya', 60, '14:05', 7, 4, 19.75, 'Girl', 'Some fuzz', 'Black', 'Brown', ''],
- ['Dan K', 60, '03:33', 6, 15, 19, 'Boy', 'Some fuzz', 'Blonde', 'Gray', 'Sleep now while you can.'],
+ ['Dan K', 60, '03:33', 6, 15, 19, 'Boy', 'Some fuzz', 'Blonde', 'Gray', 'Max'],
 ].forEach(([name, d, time, lb, oz, length, sex, hair, hairColor, eyes, message], i) => {
   const r = JSON.parse(g.post(JSON.stringify({ editKey: 'sample-sample-sample-' + i, name, date: iso(d), time, lb, oz, length, sex, hair, hairColor, eyes, message })));
   if (!r.ok) throw new Error(r.error);
@@ -22,12 +22,12 @@ if (process.argv.includes('--born')) {
 }
 
 http.createServer((req, res) => {
-  const url = req.url.split('?')[0];
+  const [url, query] = req.url.split('?');
   if (url === '/api') {
     let body = '';
     req.on('data', c => { body += c; }).on('end', () => {
       res.setHeader('Content-Type', 'application/json');
-      res.end(req.method === 'POST' ? g.post(body) : g.get());
+      res.end(req.method === 'POST' ? g.post(body) : g.get(new URLSearchParams(query).get('keys')));
     });
     return;
   }
