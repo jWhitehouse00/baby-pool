@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f9c9c1">
+<meta property="og:title" content="The Baby Pool">
+<meta property="og:description" content="Date, weight, hair or no hair. Place your bet.">
+<title>The Baby Pool</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <h1 id="headline">When will baby arrive?</h1>
+  <p id="subhead" class="subhead">Loading the latest bets…</p>
+</header>
+
+<main>
+  <div id="notice" class="notice" role="alert" hidden></div>
+
+  <section id="leaders" hidden>
+    <h2>Final standings</h2>
+    <ol id="leaderList" class="leaders"></ol>
+  </section>
+
+  <section id="bet" hidden>
+    <h2 id="betTitle">Place your bet</h2>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" maxlength="40" autocomplete="name">
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="date">Birth date</label>
+          <input id="date" name="date" type="date">
+          <span class="hint" id="dateHint"></span>
+        </div>
+        <div class="field" data-q="time">
+          <label for="time">Time of day</label>
+          <input id="time" name="time" type="time">
+        </div>
+      </div>
+      <div class="field" data-q="weight">
+        <div class="slider-head"><label for="weight">Weight</label><output id="weightOut" for="weight"></output></div>
+        <input id="weight" type="range" min="64" max="192" step="1" value="120">
+      </div>
+      <div class="field" data-q="length">
+        <div class="slider-head"><label for="length">Length</label><output id="lengthOut" for="length"></output></div>
+        <input id="length" type="range" min="15" max="25" step="0.25" value="20">
+      </div>
+      <fieldset class="field" data-q="sex"><legend>Girl or boy</legend><div class="chips" data-choice="sex" data-options="Girl,Boy"></div></fieldset>
+      <fieldset class="field" data-q="hair"><legend>Hair</legend><div class="chips" data-choice="hair" data-options="Bald,Some fuzz,Full head"></div></fieldset>
+      <fieldset class="field" data-q="hair" id="hairColorField" hidden><legend>Hair color</legend><div class="chips" data-choice="hairColor" data-options="Blonde,Brown,Black,Red"></div></fieldset>
+      <fieldset class="field" data-q="eyes"><legend>Eye color</legend><div class="chips" data-choice="eyes" data-options="Blue,Gray,Brown,Green"></div></fieldset>
+      <div class="field">
+        <label for="message">Note to the parents <span class="optional">(optional)</span></label>
+        <input id="message" name="message" maxlength="140">
+      </div>
+      <p id="formError" class="form-error" role="alert"></p>
+      <div class="actions">
+        <button class="primary" id="submit" type="submit">Place bet</button>
+        <button class="plain" id="cancel" type="button" hidden>Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="placed" hidden>
+    <h2>Your bet is in</h2>
+    <div id="mySlips"></div>
+    <button class="plain" id="another" type="button">Place a bet for someone else</button>
+  </section>
+
+  <section id="calendar" hidden>
+    <h2>The dates so far</h2>
+    <div class="chart-scroll"><div id="chart" class="chart"></div></div>
+  </section>
+
+  <section id="all" hidden>
+    <h2 id="allTitle">All bets</h2>
+    <div id="summary" class="summary"></div>
+    <ul id="slips" class="slips"></ul>
+  </section>
+
+  <section id="rules" hidden>
+    <details><summary>How scoring works</summary>
+      <table><thead><tr><th>Question</th><th>Points</th><th>How you lose them</th></tr></thead><tbody id="ruleRows"></tbody></table>
+    </details>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
