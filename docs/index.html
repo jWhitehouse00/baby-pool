@@ -18,6 +18,7 @@
 <header class="masthead">
   <h1 id="headline">When will baby arrive?</h1>
   <p id="subhead" class="subhead">Loading the latest bets…</p>
+  <p id="prize" class="prize" hidden><span>The prize</span> <span id="prizeText"></span></p>
 </header>
 
 <main>
@@ -55,11 +56,11 @@
         <input id="length" type="range" min="15" max="25" step="0.25" value="20">
       </div>
       <fieldset class="field" data-q="sex"><legend>Girl or boy</legend><div class="chips" data-choice="sex" data-options="Girl,Boy"></div></fieldset>
-      <fieldset class="field" data-q="hair"><legend>Hair</legend><div class="chips" data-choice="hair" data-options="Bald,Some fuzz,Full head"></div></fieldset>
-      <fieldset class="field" data-q="hair" id="hairColorField" hidden><legend>Hair color</legend><div class="chips" data-choice="hairColor" data-options="Blonde,Brown,Black,Red"></div></fieldset>
+      <fieldset class="field" data-q="hair"><legend>Hair</legend><div class="chips" data-choice="hair" data-options="Basically bald,Not bald"></div></fieldset>
+      <fieldset class="field" data-q="hair" id="hairColorField" hidden><legend>Hair color</legend><div class="chips" data-choice="hairColor" data-options="Blonde,Brown,Black"></div></fieldset>
       <fieldset class="field" data-q="eyes"><legend>Eye color</legend><div class="chips" data-choice="eyes" data-options="Blue,Gray,Brown,Green"></div></fieldset>
       <div class="field">
-        <label for="message">Name suggestions <span class="optional">(optional)</span></label>
+        <label for="message">Help! We need to come up with a name for our baby. What should we name our baby? <span class="optional">(optional)</span></label>
         <input id="message" name="message" maxlength="140" placeholder="Like June, Theo or Fig">
       </div>
       <p id="formError" class="form-error" role="alert"></p>

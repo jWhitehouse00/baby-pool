@@ -22,7 +22,7 @@
     { key: 'sex', label: 'Girl or boy', max: 10, rule: 'Right or nothing', has: a => !!a.sex, score: (g, a) => g.sex === a.sex ? 10 : 0 },
     { key: 'hair', label: 'Hair', max: 10, rule: 'Right or nothing', has: a => !!a.hair, score: (g, a) => g.hair === a.hair ? 10 : 0 },
     { key: 'hairColor', label: 'Hair color', max: 5, rule: 'Skipped if baby is bald',
-      has: a => !!a.hairColor && a.hair !== 'Bald', score: (g, a) => g.hairColor === a.hairColor ? 5 : 0 },
+      has: a => !!a.hairColor && a.hair !== 'Basically bald', score: (g, a) => g.hairColor === a.hairColor ? 5 : 0 },
     { key: 'eyes', label: 'Eyes', max: 5, rule: 'Right or nothing', has: a => !!a.eyes, score: (g, a) => g.eyes === a.eyes ? 5 : 0 },
   ];
 

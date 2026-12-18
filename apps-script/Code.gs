@@ -14,19 +14,22 @@ var ANSWERS = [
   { key: 'oz', header: 'Ounces' },
   { key: 'length', header: 'Length (in)' },
   { key: 'sex', header: 'Sex', options: ['Girl', 'Boy'] },
-  { key: 'hair', header: 'Hair', options: ['Bald', 'Some fuzz', 'Full head'] },
-  { key: 'hairColor', header: 'Hair color', options: ['Blonde', 'Brown', 'Black', 'Red'] },
+  { key: 'hair', header: 'Hair', options: ['Basically bald', 'Not bald'] },
+  { key: 'hairColor', header: 'Hair color', options: ['Blonde', 'Brown', 'Black'] },
   { key: 'eyes', header: 'Eyes', options: ['Blue', 'Gray', 'Brown', 'Green'] }
 ];
 var GUESS_COLUMNS = [{ key: 'submitted', header: 'Submitted' }, { key: 'name', header: 'Name' }]
   .concat(ANSWERS)
   .concat([{ key: 'message', header: 'Name suggestions' }, { key: 'id', header: 'ID' }, { key: 'editKey', header: 'Edit key (private)' }]);
 
+// Bets placed before the hair question changed.
+var OLD_HAIR = { 'Bald': 'Basically bald', 'Some fuzz': 'Not bald', 'Full head': 'Not bald' };
+
 var SETTINGS = [
   ['Baby nickname', 'Baby', 'Shown in the headline'],
   ['Due date', '', 'Like 3/14/2027'],
   ['Bets close', '', 'Last day to bet, like 3/1/2027. Blank = open until you enter the birth date in Results'],
-  ['Stakes', '', 'Optional line shown on the site, like "Winner gets a home-cooked dinner"'],
+  ['Prize', '', 'Shown under the headline, like "A signed photo of the baby"'],
   ['Hide questions', '', 'Comma separated: time, weight, length, sex, hair, eyes']
 ];
 
@@ -105,6 +108,7 @@ function readGuesses_() {
   return rows_('Guesses').map(function (row, i) {
     var g = { row: i + 2 };
     GUESS_COLUMNS.forEach(function (c, j) { g[c.key] = row[j] || ''; });
+    g.hair = OLD_HAIR[g.hair] || g.hair;
     return g;
   });
 }
@@ -116,7 +120,7 @@ function readSettings_() {
     nickname: s['baby nickname'] || 'Baby',
     dueDate: toIsoDate_(s['due date']),
     closeDate: toIsoDate_(s['bets close']),
-    stakes: s['stakes'] || '',
+    stakes: s['prize'] || s['stakes'] || '',
     hidden: (s['hide questions'] || '').toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(String)
   };
 }
@@ -227,7 +231,7 @@ function validate_(b, hidden) {
   if (shown('sex')) g.sex = choice('sex', 'girl or boy');
   if (shown('hair')) {
     g.hair = choice('hair', 'how much hair');
-    g.hairColor = g.hair === 'Bald' ? '' : choice('hairColor', 'a hair color');
+    g.hairColor = g.hair === 'Basically bald' ? '' : choice('hairColor', 'a hair color');
   }
   if (shown('eyes')) g.eyes = choice('eyes', 'an eye color');
   return g;

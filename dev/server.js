@@ -7,17 +7,17 @@ const iso = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 
 g.set('Settings', 'Baby nickname', 'Baby Bean');
 g.set('Settings', 'Due date', iso(60));
-g.set('Settings', 'Stakes', 'Winner gets a home-cooked dinner.');
-[['Grandma Sue', 58, '06:15', 7, 10, 20, 'Girl', 'Full head', 'Brown', 'Brown', 'Rose, Juniper'],
- ['Uncle Mike', 64, '23:40', 8, 14, 21.5, 'Boy', 'Bald', '', 'Blue', ''],
- ['Priya', 60, '14:05', 7, 4, 19.75, 'Girl', 'Some fuzz', 'Black', 'Brown', ''],
- ['Dan K', 60, '03:33', 6, 15, 19, 'Boy', 'Some fuzz', 'Blonde', 'Gray', 'Max'],
+g.set('Settings', 'Prize', 'A signed photo of my baby (signed by my baby)');
+[['Grandma Sue', 58, '06:15', 7, 10, 20, 'Girl', 'Not bald', 'Brown', 'Brown', 'Rose, Juniper'],
+ ['Uncle Mike', 64, '23:40', 8, 14, 21.5, 'Boy', 'Basically bald', '', 'Blue', ''],
+ ['Priya', 60, '14:05', 7, 4, 19.75, 'Girl', 'Not bald', 'Black', 'Brown', ''],
+ ['Dan K', 60, '03:33', 6, 15, 19, 'Boy', 'Not bald', 'Blonde', 'Gray', 'Max'],
 ].forEach(([name, d, time, lb, oz, length, sex, hair, hairColor, eyes, message], i) => {
   const r = JSON.parse(g.post(JSON.stringify({ editKey: 'sample-sample-sample-' + i, name, date: iso(d), time, lb, oz, length, sex, hair, hairColor, eyes, message })));
   if (!r.ok) throw new Error(r.error);
 });
 if (process.argv.includes('--born')) {
-  Object.entries({ Date: iso(59), Time: '4:10 PM', Pounds: '7', Ounces: '6', 'Length (in)': '20', Sex: 'Girl', Hair: 'Some fuzz', 'Hair color': 'Brown', Eyes: 'Blue' })
+  Object.entries({ Date: iso(59), Time: '4:10 PM', Pounds: '7', Ounces: '6', 'Length (in)': '20', Sex: 'Girl', Hair: 'Not bald', 'Hair color': 'Brown', Eyes: 'Blue' })
     .forEach(([k, v]) => g.set('Results', k, v));
 }
 

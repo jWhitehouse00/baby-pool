@@ -14,6 +14,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/
 .masthead { padding-top: 2.5rem; padding-bottom: 1.75rem; }
 h1 { font: 800 clamp(3.25rem, 14vw, 6.5rem)/.88 var(--head); letter-spacing: -.01em; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
 .subhead { font-size: 1.1875rem; margin: 1rem 0 0; max-width: 36rem; color: var(--muted); }
+.prize { margin: 1.25rem 0 0; font: 600 1.375rem/1.25 var(--head); max-width: 36rem; }
+.prize span:first-child { display: block; font: 600 .8125rem/1.6 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 h2 { font: 800 2rem/1 var(--head); margin: 0 0 1.25rem; }
 section { margin-bottom: 3rem; }
 #bet { background: var(--card); padding: 1.5rem 1.25rem; border-radius: 6px; }

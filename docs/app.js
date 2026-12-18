@@ -36,7 +36,7 @@
   const shown = q => !state.settings.hidden.includes(q);
   function describe(g) {
     const oz = BabyScoring.ounces(g);
-    const hair = !g.hair ? '' : g.hair === 'Bald' ? 'bald' : `${g.hair.toLowerCase()}${g.hairColor ? ' of ' + g.hairColor.toLowerCase() + ' hair' : ''}`;
+    const hair = !g.hair ? '' : g.hair === 'Basically bald' ? 'basically bald' : g.hairColor ? `${g.hairColor.toLowerCase()} hair` : 'not bald';
     const bits = [
       shown('time') && g.time && fmtTime(g.time),
       shown('weight') && oz != null && fmtWeight(oz),
@@ -99,7 +99,7 @@
     $('weight').setAttribute('aria-valuetext', $('weightOut').textContent);
     $('lengthOut').textContent = `${+$('length').value} in`;
     $('length').setAttribute('aria-valuetext', `${+$('length').value} inches`);
-    $('hairColorField').hidden = !shown('hair') || !picked('hair') || picked('hair') === 'Bald';
+    $('hairColorField').hidden = !shown('hair') || !picked('hair') || picked('hair') === 'Basically bald';
     const due = state.settings.dueDate, d = $('date').value;
     let hint = due ? `Due ${longDate(due)}` : '';
     if (due && d) {
@@ -135,7 +135,7 @@
       ['time', shown('time') && !$('time').value, 'Pick a time of day.'],
       ['sex', shown('sex') && !picked('sex'), 'Pick girl or boy.'],
       ['hair', shown('hair') && !picked('hair'), 'Pick how much hair.'],
-      ['hairColor', shown('hair') && picked('hair') && picked('hair') !== 'Bald' && !picked('hairColor'), 'Pick a hair color.'],
+      ['hairColor', shown('hair') && picked('hair') && picked('hair') !== 'Basically bald' && !picked('hairColor'), 'Pick a hair color.'],
       ['eyes', shown('eyes') && !picked('eyes'), 'Pick an eye color.'],
     ];
     return checks.find(c => c[1]);
@@ -254,10 +254,11 @@
       $('subhead').textContent = [
         settings.dueDate && `Due ${longDate(settings.dueDate)}.`,
         !open ? 'Betting is closed. Now we wait.' : settings.closeDate && `Bets close at the end of ${longDate(settings.closeDate)}.`,
-        settings.stakes,
       ].filter(Boolean).join(' ') || 'Place your bet on the big day.';
     }
 
+    $('prize').hidden = !settings.stakes;
+    $('prizeText').textContent = settings.stakes;
     document.querySelectorAll('[data-q]').forEach(n => { n.hidden = !shown(n.dataset.q); });
     syncForm();
     $('bet').hidden = !showForm;

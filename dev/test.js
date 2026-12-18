@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert');
 const fake = require('./fake-google');
 require('../docs/scoring.js');
 const bet = (o = {}) => ({ editKey: 'a'.repeat(32), name: 'Ann', date: '2027-03-14', time: '14:30', lb: 7, oz: 8, length: '20.25',
-  sex: 'Girl', hair: 'Some fuzz', hairColor: 'Red', eyes: 'Blue', message: 'hi', ...o });
+  sex: 'Girl', hair: 'Not bald', hairColor: 'Black', eyes: 'Blue', message: 'hi', ...o });
 const post = (g, b) => JSON.parse(g.post(JSON.stringify(b)));
 
 test('saves a bet and never exposes the edit key', () => {
@@ -28,6 +28,12 @@ test('other bets stay hidden until you have bet or betting closes', () => {
   assert.equal(post(g, bet({ editKey: 'b'.repeat(32), name: 'Bo' })).guesses.length, 2);
   g.set('Results', 'Date', '3/14/2027');
   assert.equal(JSON.parse(g.get()).guesses.length, 2);
+});
+test('old hair answers read as the new ones', () => {
+  const g = fake();
+  post(g, bet());
+  g.sheets.Guesses.d[1][8] = 'Full head';
+  assert.equal(JSON.parse(g.get('a'.repeat(32))).guesses[0].hair, 'Not bald');
 });
 test('formula-like text is stored as text', () => {
   const r = post(fake(), bet({ name: '=IMPORTXML("x")', message: '+1' }));
@@ -55,7 +61,7 @@ test('closes on the close date or once the baby is born', () => {
 });
 test('scoring', () => {
   const { leaderboard } = globalThis.BabyScoring;
-  const actual = { date: '2027-03-14', time: '00:10', lb: '7', oz: '8', length: '20.25', sex: 'Girl', hair: 'Some fuzz', hairColor: 'Red', eyes: 'Blue' };
+  const actual = { date: '2027-03-14', time: '00:10', lb: '7', oz: '8', length: '20.25', sex: 'Girl', hair: 'Not bald', hairColor: 'Black', eyes: 'Blue' };
   const rows = leaderboard([bet({ time: '23:40', date: '2027-03-12', lb: 6, oz: 15 }), bet({ time: '00:10' })], actual, []);
   assert.equal(rows[0].total, 100);
   assert.equal(rows[1].total, 100 - 6 - 1 - 9);
